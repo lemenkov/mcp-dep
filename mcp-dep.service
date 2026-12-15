@@ -11,7 +11,7 @@ DynamicUser=true
 
 EnvironmentFile=-/etc/sysconfig/mcp-dep
 WorkingDirectory=/opt/mcp-servers/dep
-ExecStart=/opt/mcp-servers/dep/venv/bin/python server.py
+ExecStart=/usr/bin/python3 server.py
 
 Restart=on-failure
 RestartSec=5s
