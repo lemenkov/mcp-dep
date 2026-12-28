@@ -3,28 +3,32 @@
 
 [Unit]
 Description=MCP Dependency Version Server
-After=network.target
+After=network-online.target
+Wants=network-online.target
 
 [Service]
 Type=simple
-DynamicUser=true
+DynamicUser=yes
+EnvironmentFile=/etc/sysconfig/mcp-dep
+ExecStart=/usr/bin/mcp-dep
+Restart=always
+RestartSec=3
 
-EnvironmentFile=-/etc/sysconfig/mcp-dep
-WorkingDirectory=/opt/mcp-servers/dep
-ExecStart=/usr/bin/python3 server.py
-
-Restart=on-failure
-RestartSec=5s
-
-NoNewPrivileges=true
-PrivateTmp=true
+PrivateTmp=yes
 ProtectSystem=strict
-ProtectHome=true
-RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
-
-StandardOutput=journal
-StandardError=journal
-SyslogIdentifier=mcp-dep
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
 
 [Install]
 WantedBy=multi-user.target

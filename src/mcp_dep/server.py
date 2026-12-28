@@ -11,7 +11,7 @@ from fastmcp import FastMCP
 
 mcp = FastMCP("dep")
 
-HEADERS = {"User-Agent": "mcp-dep/0.1 (https://github.com/lemenkov/mcp-dep)"}
+HEADERS = {"User-Agent": "mcp-dep/1.0 (https://github.com/lemenkov/mcp-dep)"}
 
 
 def _get(url: str) -> dict[str, Any] | None:
@@ -157,7 +157,12 @@ def crates_package(name: str) -> dict[str, Any]:
     }
 
 
-if __name__ == "__main__":
+def main() -> None:
+    """Run the MCP server over streamable-HTTP, configured via HOST/PORT."""
     host = os.environ.get("HOST", "0.0.0.0")
     port = int(os.environ.get("PORT", "8000"))
     mcp.run(transport="streamable-http", host=host, port=port)
+
+
+if __name__ == "__main__":
+    main()
