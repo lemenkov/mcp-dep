@@ -44,5 +44,5 @@ jobs:
         with:
           python-version: "3.10"
       - run: pip install ruff
-      - run: ruff check ./server.py
-      - run: ruff format --check ./server.py
+      - run: ruff check src
+      - run: ruff format --check src
